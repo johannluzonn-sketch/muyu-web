@@ -15,17 +15,18 @@ import { authGuard } from './guards/auth-guard';
 import { AdminProductos } from './paginas/adminproductos/adminproductos';
 
 export const routes: Routes = [
-{ path: '', component: Inicio, title: 'Mi tienda' },
-  { path: 'catalogo', component: Catalogo, title: 'Catálogo · Mi tienda' },
-  { path: 'producto/:id', component: DetalleProducto, title: 'Producto · Mi tienda' },
-  { path: 'carrito', component: Carrito, title: 'Carrito · Mi tienda' },
-  { path: 'login', component: Login, title: 'Login · Mi tienda', data: { encabezado: false, piePagina: false } },
-  {path: 'micuenta',component:MiCuenta, title: 'Mi cuenta · Mi tienda', canActivate: [sesionGuard]},
-  {path: 'pagos',component:Pagos, title: 'Pagos · Mi tienda',canActivate: [sesionGuard]},
-  {path: 'adminproductos',component:AdminProductos, title: 'Administrar productos · Mi tienda',canActivate: [authGuard]},
+{ path: '', component: Inicio, title: 'MUYU · Café ecuatoriano' },
+  { path: 'catalogo', component: Catalogo, title: 'Catálogo · MUYU ' },
+  { path: 'producto/:id', component: DetalleProducto, title: 'Producto · MUYU' },
+  { path: 'carrito', component: Carrito, title: 'Carrito · MUYU' },
+  { path: 'login', component: Login, title: 'Login · MUYU', data: { encabezado: false, piePagina: false } },
+  {path: 'micuenta',component:MiCuenta, title: 'Mi cuenta · MUYU', canActivate: [sesionGuard]},
+  {path: 'pagos',component:Pagos, title: 'Pagos · MUYU',canActivate: [sesionGuard]},
+  {path: 'adminproductos',component:AdminProductos, title: 'Administrar productos · MUYU',canActivate: [authGuard]},
   { path: 'pedido/:id', component: PedidoListo, canActivate: [sesionGuard] },
   { path: 'adminpedidos', component: AdminPedidos, canActivate: [authGuard] },
   { path: 'entregar', component: Entregar, canActivate: [authGuard] },
   { path: '**', component: NoEncontrado, title: 'No encontrado' },
 
 ];
+
