@@ -1,0 +1,26 @@
+:host { display: block; max-width: 62rem; }
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space);
+  padding: var(--space);
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+img, .sin-imagen {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: var(--background);
+}
+img { display: block; object-fit: contain; }
+.sin-imagen { display: grid; place-items: center; color: var(--field-border); }
+.sin-imagen svg { width: 3.75rem; }
+.categoria { color: var(--muted); font-size: .9rem; }
+.precio { color: var(--accent); font-size: 1.35rem; font-weight: 700; }
+@media (max-width: 620px) {
+  article { grid-template-columns: 1fr; }
+}

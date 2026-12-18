@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  max-width: 60rem;
+  padding: var(--space);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+table { min-width: 26rem; }
+.total { margin-top: 1rem; font-weight: 700; color: var(--navy); }
+.qr {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 1.15rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+.qr img { display: block; margin: 0 auto .75rem; }
+.qr p:last-child { margin-bottom: 0; }
+.qr code { overflow-wrap: anywhere; }

@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  max-width: 46rem;
+  padding: var(--space);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-bottom: 1.25rem; }
+label { flex: 1 1 15rem; }
+input { margin-top: .35rem; }

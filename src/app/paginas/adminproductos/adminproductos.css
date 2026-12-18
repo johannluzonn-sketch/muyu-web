@@ -1,0 +1,52 @@
+.admin-heading, .section-heading, .inventory-count, .form-actions, .row-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.admin-heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.admin-heading p, .section-heading p { margin: 0; color: var(--muted); }
+.eyebrow { color: var(--accent); font-size: .75rem; font-weight: 750; letter-spacing: .065em; }
+.inventory-count, .editor-card, .products-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.inventory-count { padding: .65rem .95rem; }
+.inventory-count strong { color: var(--accent); font-size: 1.35rem; }
+.admin-workspace { display: grid; grid-template-columns: minmax(17rem, .75fr) minmax(0, 1.7fr); align-items: start; gap: 1.25rem; }
+.editor-card, .products-section { padding: clamp(1rem, 2.25vw, 1.45rem); }
+.section-heading { margin-bottom: 1.05rem; }
+.section-heading h2 { margin: 0 0 .25rem; }
+.section-icon, .stock-pill {
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 700;
+}
+.section-icon { display: grid; place-items: center; flex: 0 0 2.5rem; height: 2.5rem; font-size: 1.25rem; }
+.form-admin { display: grid; gap: .85rem; }
+.form-admin label { display: block; }
+.form-admin input, .form-admin select { margin-top: .35rem; font-weight: 400; }
+.field-hint, .product-id { font-size: .82rem; font-weight: 400; color: var(--muted); }
+.form-actions, .row-actions, .list-heading { flex-wrap: wrap; }
+.list-heading { justify-content: space-between; }
+.tabla-admin { min-width: 35rem; }
+.tabla-admin th, .tabla-admin td { padding-inline: .65rem; }
+.tabla-admin tr.editando { background: var(--tint); }
+.product-name, .product-id { display: block; }
+.product-name, .price-cell { font-weight: 700; }
+.stock-pill { display: inline-block; padding: .25rem .5rem; font-size: .8rem; white-space: nowrap; }
+.stock-pill.low-stock { background: #fff4e1; color: #854d0e; }
+.secondary-button, .refresh-button, .edit-button, .delete-button {
+  border-color: var(--line);
+  background: var(--background);
+  color: var(--accent);
+}
+.delete-button { color: var(--danger); }
+.delete-button:hover:not(:disabled) { background: #fef2f2; color: var(--danger); }
+.empty-state { display: grid; gap: .35rem; place-items: center; padding: 2rem 1rem; }
+.notice { padding: .75rem 1rem; border-radius: 8px; }
+.success { background: var(--tint); color: var(--accent); }
+@media (max-width: 62rem) {
+  .admin-workspace { grid-template-columns: minmax(0, 1fr); }
+}

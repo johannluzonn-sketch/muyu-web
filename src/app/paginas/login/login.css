@@ -1,0 +1,16 @@
+.login-page { max-width: 28rem; margin-inline: auto; }
+.login-card {
+  padding: clamp(1.3rem, 5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.login-card h1 { margin-bottom: .35rem; }
+.login-subtitle { color: var(--muted); }
+form { display: grid; gap: .6rem; }
+form label:not(:first-child) { margin-top: .45rem; }
+form button { margin-top: .65rem; gap: .5rem; }
+form p { margin: .4rem 0 0; }
+.back-link { display: inline-block; margin-top: 1.2rem; }
+
+.login-brand { display: inline-block; margin-bottom: 1rem; font-weight: 750; }

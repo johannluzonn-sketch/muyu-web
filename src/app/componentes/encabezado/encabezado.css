@@ -1,0 +1,94 @@
+/* Encabezado principal */
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e293b;
+    padding: 20px 40px;
+    gap: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Nombre de la tienda */
+.marca {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Menú de navegación */
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Enlaces del menú */
+nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+/* Efecto al pasar el mouse */
+nav a:hover {
+    background-color: #334155;
+    color: #5eead4;
+}
+
+/* Enlace de la página activa */
+nav a.activo {
+    background-color: #334155;
+    color: #5eead4;
+    font-weight: bold;
+}
+
+/* Contador de productos del carrito */
+.globo {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #2dd4bf;
+    color: #1e293b;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 4px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+/* Adaptación para dispositivos móviles */
+@media (max-width: 760px) {
+    .encabezado {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+}
+nav > span { color: #e2e8f0; }
+nav button {
+    border-color: #64748b;
+    background: #334155;
+    color: #fff;
+}
+
+nav button:hover:not(:disabled) { background: #0f766e; }
+:where(a, button):focus-visible { outline-color: #2dd4bf; }

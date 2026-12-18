@@ -1,0 +1,6 @@
+:host { display: block; }
+.filtros { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1.35rem; }
+.filtros button { background: var(--surface); color: var(--accent); border-color: var(--line); }
+.filtros button:hover, .filtros .activo { background: var(--accent); color: var(--surface); }
+table { min-width: 43rem; }
+td select { min-width: 8.5rem; }

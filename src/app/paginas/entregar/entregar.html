@@ -1,0 +1,3 @@
+<h1>Entregar pedido</h1><form (ngSubmit)="buscar()"><label>Código QR <input name="texto" [(ngModel)]="texto" required /></label><button type="submit">Buscar</button></form>
+@if (error()) { <p role="alert">{{ error() }}</p> } @if (exito()) { <p role="status">{{ exito() }}</p> }
+@if (pedido(); as p) { <h2>Pedido #{{ p.id }}</h2><p>{{ p.cliente }} · {{ p.fecha | date:'dd/MM/yyyy' }} · {{ p.estado }}</p><ul>@for (i of p.detalle; track i.producto_id) { <li>{{ i.producto }} × {{ i.cantidad }}</li> }</ul><p>Total: {{ p.total | currency:'USD' }}</p><button [disabled]="!puedeEntregar(p)" (click)="entregar()">Entregar pedido</button> }

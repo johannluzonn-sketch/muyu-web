@@ -1,0 +1,23 @@
+.cuenta { display: grid; gap: 1.25rem; max-width: 58rem; }
+.tarjeta, .resumen > p {
+  padding: var(--space);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.perfil { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 750;
+}
+.datos { flex: 1 1 15rem; min-width: 0; overflow-wrap: anywhere; }
+.datos h1, .datos p, .resumen p, h2 { margin: 0; }
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+.resumen p { font-weight: 650; }
+.lista p:last-child { margin-bottom: 0; }

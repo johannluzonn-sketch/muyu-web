@@ -1,0 +1,8 @@
+:host { display: block; }
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(.9rem, 2.5vw, 1.5rem);
+  margin-block: 1.5rem;
+}
+:host > button { margin-top: .5rem; }

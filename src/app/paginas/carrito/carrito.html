@@ -1,0 +1,8 @@
+<section class="carrito"><h1>Tu carrito</h1>
+@if (tienda.items().length === 0) { <p>Tu carrito está vacío.</p><a class="action-link" routerLink="/catalogo">Ir al catálogo</a> } @else {
+<div class="table-scroll"><table class="tabla"><thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead><tbody>
+@for (i of tienda.items(); track i.producto.id) { <tr><td>{{ i.producto.nombre }}</td><td>{{ i.producto.precio | currency:'USD' }}</td><td class="cantidad"><button (click)="tienda.cambiar(i.producto.id,-1)">−</button> {{ i.cantidad }} <button (click)="tienda.cambiar(i.producto.id,1)" [disabled]="i.cantidad >= i.producto.stock">+</button></td><td>{{ i.cantidad * i.producto.precio | currency:'USD' }}</td><td><button class="quitar" (click)="tienda.quitar(i.producto.id)">Quitar</button></td></tr> }
+</tbody></table></div><p class="total">Total: {{ tienda.total() | currency:'USD' }}</p>
+@if (error()) { <p role="alert">{{ error() }}</p> }
+@if (auth.token()) { <button [disabled]="enviando()" (click)="confirmar()">Confirmar pedido</button> } @else { <a routerLink="/login">Ingresa para confirmar tu pedido</a> }
+}</section>
