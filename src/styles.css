@@ -1,15 +1,15 @@
 :root {
   color-scheme: light;
-  --navy: #1e293b;
-  --turquoise: #2dd4bf;
-  --accent: #0f766e;
-  --background: #f8fafc;
+  --navy: #3b2314;        /* espresso: encabezado y títulos */
+  --turquoise: #e8c38a;   /* dorado crema: enlace activo e insignias */
+  --accent: #2f6b4f;      /* verde hoja: botones y enlaces */
+  --background: #faf6f0;  /* crema */
   --surface: #ffffff;
-  --text: #334155;
-  --muted: #526277;
-  --line: #dce4ed;
-  --field-border: #8594a7;
-  --tint: #e9f8f5;
+  --text: #3d2e25;
+  --muted: #6b5a4e;
+  --line: #e6dccf;
+  --field-border: #8a7766;
+  --tint: #f3ebe0;
   --danger: #991b1b;
   --radius: 12px;
   --space: clamp(1rem, 3vw, 2rem);

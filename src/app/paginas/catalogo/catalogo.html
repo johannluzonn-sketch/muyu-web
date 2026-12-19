@@ -1,17 +1,35 @@
 <section class="pagina">
   <h1>Catálogo de productos</h1>
 
+  <form class="filtros" role="search" (submit)="$event.preventDefault()">
+    <div class="campo">
+      <label for="buscar">Buscar café</label>
+      <input id="buscar" type="search" placeholder="Ej: Loja, Intag, grano…" [formControl]="buscar" />
+    </div>
+    <div class="campo">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" [formControl]="categoria">
+        <option value="">Todas</option>
+        @for (c of categorias(); track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+    </div>
+    <button type="button" class="secundario" (click)="limpiar()">Limpiar</button>
+  </form>
+
   @if (tienda.cargando()) {
     <p>Cargando productos...</p>
   } @else if (tienda.error()) {
     <p class="error">{{ tienda.error() }}</p>
     <button type="button" (click)="tienda.cargarProductos()">Reintentar</button>
   } @else {
+    <p aria-live="polite">{{ filtrados().length }} producto(s) encontrados</p>
     <div class="grilla">
-      @for (p of tienda.productos(); track p.id) {
+      @for (p of filtrados(); track p.id) {
         <app-tarjeta-producto [producto]="p" (agregar)="tienda.agregar($event)" />
       } @empty {
-        <p>Todavía no hay productos. Créalos en la API con POST /productos.</p>
+        <p>No se encontraron productos con esos filtros.</p>
       }
     </div>
   }

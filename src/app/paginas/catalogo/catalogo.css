@@ -6,3 +6,20 @@
   margin-block: 1.5rem;
 }
 :host > button { margin-top: .5rem; }
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+.filtros .campo { flex: 1 1 14rem; }
+.filtros .campo label { display: block; margin-bottom: .3rem; }
+.filtros .secundario {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.filtros .secundario:hover:not(:disabled) { background: var(--tint); color: var(--navy); }
+
