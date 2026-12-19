@@ -17,6 +17,12 @@ export class Auth {
 
   login(email: string, password: string) {
     return this.http.post<RespuestaLogin>(`${APP_URL}/auth/login`, { email, password });
+    
+  }
+   
+  registro(nombre: string, email: string, password: string) {
+    return this.http.post<{ id: number; nombre: string; email: string; rol: string }>(
+      `${APP_URL}/auth/registro`, { nombre, email, password });
   }
 
   guardar(respuesta: RespuestaLogin) {

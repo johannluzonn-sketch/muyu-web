@@ -14,6 +14,7 @@ import { MiCuenta } from './paginas/mi-cuenta/mi-cuenta';
 import { authGuard } from './guards/auth-guard';
 import { AdminProductos } from './paginas/adminproductos/adminproductos';
 import { AdminCategorias } from './paginas/admincategorias/admincategorias';
+import { Registro } from './paginas/registro/registro';
 
 
 export const routes: Routes = [
@@ -29,6 +30,7 @@ export const routes: Routes = [
   { path: 'pedido/:id', component: PedidoListo, canActivate: [sesionGuard] },
   { path: 'adminpedidos', component: AdminPedidos, canActivate: [authGuard] },
   { path: 'entregar', component: Entregar, canActivate: [authGuard] },
+  { path: 'registro', component: Registro, title: 'Crear cuenta · MUYU', data: { encabezado: false, piePagina: false } },
   { path: '**', component: NoEncontrado, title: 'No encontrado' },
 
 ];
