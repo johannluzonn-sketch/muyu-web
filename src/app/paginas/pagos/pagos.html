@@ -1,2 +1,80 @@
-<h1>Bienvenido a la página de pagos</h1>
-<p>Hola estudiantes</p>
+<section class="pagos">
+  <h1>Pago</h1>
+
+  @if (tienda.items().length === 0) {
+    <p>Tu carrito está vacío.</p>
+    <a class="action-link" routerLink="/catalogo">Ir al catálogo</a>
+  } @else {
+    <div class="pagos-grid">
+
+      <form class="pago-form" [formGroup]="form" (ngSubmit)="pagar()" novalidate>
+        <h2>Datos de facturación</h2>
+        <label for="cedula">Cédula o RUC</label>
+        <input id="cedula" inputmode="numeric" maxlength="13" placeholder="10 o 13 dígitos" autocomplete="off"
+               formControlName="cedula_ruc" [attr.aria-invalid]="malo(form.controls.cedula_ruc)" />
+        @if (malo(form.controls.cedula_ruc)) {
+          <p class="error" role="alert">Escribe una cédula (10 dígitos) o un RUC (13 dígitos), solo números.</p>
+        }
+
+        <h2>Pago con tarjeta</h2>
+        <p class="nota">Pago simulado: los datos de la tarjeta no se envían ni se guardan.</p>
+
+        <label for="banco">Banco emisor de la tarjeta</label>
+        <select id="banco" formControlName="banco_id" [attr.aria-invalid]="malo(form.controls.banco_id)">
+          <option [ngValue]="null" disabled>Selecciona tu banco</option>
+          @for (b of bancos(); track b.id) {
+            <option [ngValue]="b.id">{{ b.nombre }}</option>
+          }
+        </select>
+        @if (malo(form.controls.banco_id)) { <p class="error" role="alert">Selecciona un banco.</p> }
+
+        <label for="titular">Nombre del titular</label>
+        <input id="titular" autocomplete="off" placeholder="Como aparece en la tarjeta"
+               formControlName="titular" [attr.aria-invalid]="malo(form.controls.titular)" />
+        @if (malo(form.controls.titular)) { <p class="error" role="alert">Escribe el nombre del titular (mínimo 3 letras).</p> }
+
+        <label for="numero">Número de tarjeta</label>
+        <input id="numero" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off"
+               formControlName="numero" [attr.aria-invalid]="malo(form.controls.numero)" />
+        @if (malo(form.controls.numero)) { <p class="error" role="alert">Número de tarjeta inválido (16 dígitos).</p> }
+
+        <div class="fila">
+          <div>
+            <label for="vence">Vencimiento</label>
+            <input id="vence" maxlength="5" placeholder="MM/AA" autocomplete="off"
+                   formControlName="vence" [attr.aria-invalid]="malo(form.controls.vence)" />
+            @if (malo(form.controls.vence)) { <p class="error" role="alert">Usa el formato MM/AA y una fecha vigente.</p> }
+          </div>
+          <div>
+            <label for="cvv">CVV</label>
+            <input id="cvv" type="password" inputmode="numeric" maxlength="3" placeholder="123" autocomplete="off"
+                   formControlName="cvv" [attr.aria-invalid]="malo(form.controls.cvv)" />
+            @if (malo(form.controls.cvv)) { <p class="error" role="alert">El CVV tiene 3 dígitos.</p> }
+          </div>
+        </div>
+
+        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+        <button type="submit" [disabled]="enviando()">
+          {{ enviando() ? 'Procesando pago…' : 'Pagar ' + (tienda.total() | currency:'USD') }}
+        </button>
+      </form>
+
+      <aside class="resumen" aria-label="Resumen del pedido">
+        <h2>Resumen</h2>
+        <ul>
+          @for (i of tienda.items(); track i.producto.id) {
+            <li>
+              <span>{{ i.cantidad }} × {{ i.producto.nombre }}</span>
+              <span>{{ i.cantidad * i.producto.precio | currency:'USD' }}</span>
+            </li>
+          }
+        </ul>
+        <p class="total">Total: {{ tienda.total() | currency:'USD' }}</p>
+        <p class="nota">Los precios incluyen IVA.</p>
+      </aside>
+
+    </div>
+  }
+</section>
+

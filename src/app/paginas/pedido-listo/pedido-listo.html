@@ -1,3 +1,60 @@
 @if (error()) { <p role="alert">{{ error() }}</p> }
-@if (pedido(); as p) { <h1>Pedido #{{ p.id }}</h1><p>{{ p.fecha | date:'dd/MM/yyyy' }} · {{ p.estado }}</p><div class="table-scroll"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>@for (i of p.detalle ?? []; track i.producto_id) { <tr><td>{{ i.producto }}</td><td>{{ i.cantidad }}</td><td>{{ i.precio_unitario | currency:'USD' }}</td><td>{{ i.subtotal | currency:'USD' }}</td></tr> }</tbody></table></div><p class="total">Total: {{ p.total | currency:'USD' }}</p> }
-<aside class="qr">@if (qr(); as q) { <img [src]="q.qr" alt="Código QR del pedido" width="220" height="220" /><p>Muestra este código al retirar tu pedido.</p><code>{{ q.contenido }}</code> } @else if (!error()) { <p>Generando QR…</p> }</aside><a routerLink="/catalogo">Volver al catálogo</a>
+
+@if (pedido(); as p) {
+  <section class="comprobante">
+    <h1>¡Gracias por tu compra!</h1>
+    <p>Pedido #{{ p.id }} · {{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+
+    @if (p.pago; as pg) {
+      <h2>Comprobante {{ pg.numero_comprobante }}</h2>
+      <p class="nota">Comprobante interno de pago. No es una factura electrónica del SRI.</p>
+      <dl class="datos">
+        <dt>Cliente</dt><dd>{{ p.cliente }}</dd>
+        <dt>Cédula / RUC</dt><dd>{{ pg.cedula_ruc }}</dd>
+        <dt>Banco emisor</dt><dd>{{ pg.banco }}</dd>
+        <dt>Método</dt><dd>{{ pg.metodo }}</dd>
+        <dt>Autorización</dt><dd>{{ pg.referencia }}</dd>
+        <dt>Fecha de pago</dt><dd>{{ pg.fecha_pago | date:'dd/MM/yyyy HH:mm' }}</dd>
+      </dl>
+    }
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          @for (i of p.detalle ?? []; track i.producto_id) {
+            <tr>
+              <td>{{ i.producto }}</td>
+              <td>{{ i.cantidad }}</td>
+              <td>{{ i.precio_unitario | currency:'USD' }}</td>
+              <td>{{ i.subtotal | currency:'USD' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (p.pago; as pg) {
+      <dl class="totales">
+        <dt>Base imponible</dt><dd>{{ pg.base_imponible | currency:'USD' }}</dd>
+        <dt>IVA</dt><dd>{{ pg.iva | currency:'USD' }}</dd>
+        <dt class="total">Total</dt><dd class="total">{{ p.total | currency:'USD' }}</dd>
+      </dl>
+    }
+
+    <h2>Seguimiento</h2>
+    <p>
+      Estado actual: <strong>{{ p.estado }}</strong>
+      @if (p.fecha_estimada) { · Entrega estimada: {{ p.fecha_estimada | date:'dd/MM/yyyy' }} }
+    </p>
+    <ol class="linea-tiempo">
+      @for (s of p.seguimiento ?? []; track $index) {
+        <li><strong>{{ s.estado }}</strong><span>{{ s.fecha | date:'dd/MM/yyyy HH:mm' }}</span></li>
+      }
+    </ol>
+
+    <button type="button" (click)="imprimir()">Imprimir comprobante</button>
+    <a class="action-link" routerLink="/catalogo">Volver al catálogo</a>
+  </section>
+}
+

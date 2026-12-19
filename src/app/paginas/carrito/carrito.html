@@ -4,5 +4,5 @@
 @for (i of tienda.items(); track i.producto.id) { <tr><td>{{ i.producto.nombre }}</td><td>{{ i.producto.precio | currency:'USD' }}</td><td class="cantidad"><button (click)="tienda.cambiar(i.producto.id,-1)">−</button> {{ i.cantidad }} <button (click)="tienda.cambiar(i.producto.id,1)" [disabled]="i.cantidad >= i.producto.stock">+</button></td><td>{{ i.cantidad * i.producto.precio | currency:'USD' }}</td><td><button class="quitar" (click)="tienda.quitar(i.producto.id)">Quitar</button></td></tr> }
 </tbody></table></div><p class="total">Total: {{ tienda.total() | currency:'USD' }}</p>
 @if (error()) { <p role="alert">{{ error() }}</p> }
-@if (auth.token()) { <button [disabled]="enviando()" (click)="confirmar()">Confirmar pedido</button> } @else { <a routerLink="/login">Ingresa para confirmar tu pedido</a> }
+@if (auth.token()) { <a class="action-link" routerLink="/pagos">Continuar al pago</a> } @else { <a class="action-link" routerLink="/login">Ingresa para confirmar tu pedido</a> }
 }</section>

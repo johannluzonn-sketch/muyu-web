@@ -1,8 +1,15 @@
-:host {
-  display: block;
-  padding: var(--space);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+.pagos { max-width: 62rem; margin: 0 auto; padding: var(--space); }
+.pagos-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 52rem) { .pagos-grid { grid-template-columns: 3fr 2fr; } }
+.pago-form, .resumen {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.25rem;
 }
-p:last-child { margin-bottom: 0; }
+.pago-form label { display: block; margin: .9rem 0 .3rem; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pago-form button[type='submit'] { margin-top: 1.25rem; width: 100%; }
+.error { margin: .4rem 0 0; }
+.resumen ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+.resumen li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.total { font-weight: 700; font-size: 1.2rem; color: var(--navy); }
+.nota { color: var(--muted); font-size: .9rem; }
