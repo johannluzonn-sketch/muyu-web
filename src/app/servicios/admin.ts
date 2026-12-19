@@ -25,6 +25,16 @@ export class Admin {
     return this.http.delete(`${APP_URL}/productos/${id}`);
   }
 
+  crearCategoria(nombre: string) {
+    return this.http.post<Categoria>(`${APP_URL}/categorias`, { nombre });
+  }
+  actualizarCategoria(id: number, nombre: string) {
+    return this.http.put<Categoria>(`${APP_URL}/categorias/${id}`, { nombre });
+  }
+  desactivarCategoria(id: number) {
+    return this.http.delete(`${APP_URL}/categorias/${id}`);
+  }
+
   todosLosPedidos() { return this.http.get<PedidoAdmin[]>(`${APP_URL}/pedidos/admin/todos`); }
   cambiarEstado(id: number, estado: string) { return this.http.patch<PedidoAdmin>(`${APP_URL}/pedidos/${id}/estado`, { estado }); }
   verificar(codigo: string) { return this.http.get<PedidoVerificado>(`${APP_URL}/pedidos/verificar/${codigo}`); }

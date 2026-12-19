@@ -1,0 +1,71 @@
+<div class="admin-page">
+  <header class="admin-heading">
+    <div>
+      <span class="eyebrow">PANEL DE CONTROL</span>
+      <h1>Administrar categorías</h1>
+      <p>Organiza los tipos de café de tu tienda.</p>
+    </div>
+    <div class="inventory-count"><strong>{{ categorias().length }}</strong><span>categorías activas</span></div>
+  </header>
+
+  @if (exito()) { <p class="notice success" role="status">{{ exito() }}</p> }
+  @if (error()) { <p class="notice failure" role="alert">{{ error() }}</p> }
+
+  <div class="admin-workspace">
+    <section class="editor-card" aria-labelledby="cat-editor">
+      <div class="section-heading">
+        <div class="section-icon">{{ editandoId() ? '✎' : '+' }}</div>
+        <div>
+          <h2 id="cat-editor">{{ editandoId() ? 'Editar categoría' : 'Añadir una categoría' }}</h2>
+          <p>{{ editandoId() ? 'Cambia el nombre de la categoría.' : 'Escribe el nombre de la nueva categoría.' }}</p>
+        </div>
+      </div>
+
+      <form class="form-admin" (submit)="$event.preventDefault(); guardar()">
+        <label>Nombre de la categoría
+          <input type="text" [formControl]="nombre" placeholder="Ej. Café molido" />
+        </label>
+        @if (nombre.invalid && nombre.touched) {
+          <p class="notice failure" role="alert">
+            @if (nombre.errors?.['required']) { El nombre es obligatorio. }
+            @else if (nombre.errors?.['minlength']) { Debe tener al menos 2 caracteres. }
+            @else { El nombre es demasiado largo. }
+          </p>
+        }
+        <div class="form-actions">
+          <button class="primary-button" type="submit" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando…' : (editandoId() ? 'Guardar cambios' : 'Añadir categoría') }}
+          </button>
+          @if (editandoId()) { <button class="secondary-button" type="button" (click)="cancelar()">Cancelar</button> }
+        </div>
+      </form>
+    </section>
+
+    <section class="products-section" aria-labelledby="cat-lista">
+      <div class="section-heading list-heading">
+        <div><span class="eyebrow">CATÁLOGO</span><h2 id="cat-lista">Categorías de la tienda</h2></div>
+        <button class="refresh-button" type="button" (click)="cargar()">Actualizar lista</button>
+      </div>
+      @if (categorias().length === 0) {
+        <div class="empty-state"><strong>Aún no hay categorías</strong><span>Cuando añadas una, aparecerá aquí.</span></div>
+      } @else {
+        <div class="table-scroll">
+          <table class="tabla-admin">
+            <thead><tr><th>Categoría</th><th class="actions-column">Acciones</th></tr></thead>
+            <tbody>
+              @for (c of categorias(); track c.id) {
+                <tr [class.editando]="c.id === editandoId()">
+                  <td><span class="product-name">{{ c.nombre }}</span><span class="product-id">ID #{{ c.id }}</span></td>
+                  <td class="row-actions">
+                    <button class="edit-button" type="button" (click)="editar(c)">Editar</button>
+                    <button class="delete-button" type="button" (click)="desactivar(c)">Desactivar</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+</div>

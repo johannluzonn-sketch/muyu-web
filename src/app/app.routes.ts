@@ -13,6 +13,8 @@ import { Login } from './paginas/login/login';
 import { MiCuenta } from './paginas/mi-cuenta/mi-cuenta';
 import { authGuard } from './guards/auth-guard';
 import { AdminProductos } from './paginas/adminproductos/adminproductos';
+import { AdminCategorias } from './paginas/admincategorias/admincategorias';
+
 
 export const routes: Routes = [
 { path: '', component: Inicio, title: 'MUYU · Café ecuatoriano' },
@@ -23,6 +25,7 @@ export const routes: Routes = [
   {path: 'micuenta',component:MiCuenta, title: 'Mi cuenta · MUYU', canActivate: [sesionGuard]},
   {path: 'pagos',component:Pagos, title: 'Pagos · MUYU',canActivate: [sesionGuard]},
   {path: 'adminproductos',component:AdminProductos, title: 'Administrar productos · MUYU',canActivate: [authGuard]},
+  {path: 'admincategorias',component:AdminCategorias, title: 'Administrar categorías · MUYU',canActivate: [authGuard]},
   { path: 'pedido/:id', component: PedidoListo, canActivate: [sesionGuard] },
   { path: 'adminpedidos', component: AdminPedidos, canActivate: [authGuard] },
   { path: 'entregar', component: Entregar, canActivate: [authGuard] },
