@@ -37,16 +37,17 @@ nav a {
 
 /* Efecto al pasar el mouse */
 nav a:hover {
-    background-color: #334155;
-    color: #5eead4;
+    background-color: #5a3a24;
+    color: #e8c38a;
 }
 
 /* Enlace de la página activa */
 nav a.activo {
-    background-color: #334155;
-    color: #5eead4;
+    background-color: #5a3a24;
+    color: #e8c38a;
     font-weight: bold;
 }
+
 
 /* Contador de productos del carrito */
 .globo {
@@ -85,8 +86,8 @@ nav a.activo {
 }
 nav > span { color: #e2e8f0; }
 nav button {
-    border-color: #64748b;
-    background: #334155;
+    border-color: #8a6a4f;
+    background: #5a3a24;
     color: #fff;
 }
 

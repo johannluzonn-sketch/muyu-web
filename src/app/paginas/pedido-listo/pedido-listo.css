@@ -40,4 +40,6 @@ table { min-width: 26rem; }
   :host { border: 0; padding: 0; }
   .acciones { display: none; }
     .linea-tiempo li { break-inside: avoid; }
+      .totales { break-inside: avoid; }
 }
+

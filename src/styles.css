@@ -87,7 +87,7 @@ table {
   font-variant-numeric: tabular-nums;
 }
 th, td { padding: .82rem .95rem; vertical-align: middle; }
-th { background: #edf2f7; color: var(--navy); font-size: .9rem; }
+th { background: #f1e8db; color: var(--navy); font-size: .9rem; }
 tbody tr + tr { border-top: 1px solid var(--line); }
 tbody tr:hover { background: var(--background); }
 td :where(button, select) { min-height: 2.35rem; padding: .38rem .65rem; }

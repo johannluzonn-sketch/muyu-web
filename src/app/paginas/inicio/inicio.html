@@ -1,9 +1,53 @@
-<section class="bienvenida">
-  <h1>MUYU</h1>
-  <p>Del campo a tu hogar</p>
-  <div class="accesos">
-    <button routerLink="/catalogo">Ir al catálogo</button>
-    <button routerLink="/carrito">Ir al carrito</button>
-    <button routerLink="/pagos">Ir a pagos</button>
+<section class="hero">
+  <div class="hero-texto">
+    <p class="etiqueta">Café ecuatoriano de origen</p>
+    <h1>MUYU</h1>
+
+    <div class="lema" aria-live="polite">
+      @if (activa(); as l) {
+        <p class="lema-titulo">{{ l.nombre }}</p>
+        <p class="lema-texto">{{ l.descripcion }}</p>
+      } @else {
+        <p class="lema-titulo">Del campo a tu hogar</p>
+        <p class="lema-texto">
+          Café de Loja e Intag, molido o en grano. Elige, paga en línea y sigue
+          tu pedido paso a paso hasta que llegue a tu puerta.
+        </p>
+      }
+    </div>
+
+    <div class="accesos">
+      <a class="action-link" routerLink="/catalogo">Ver el catálogo</a>
+      <a class="action-link secundario" routerLink="/carrito">Mi carrito</a>
+    </div>
   </div>
+
+  <div class="hero-visual">
+    @for (l of lineas; track l.id) {
+      <button type="button" [class]="'bolsa-btn ' + l.posicion"
+              [attr.aria-label]="l.nombre + ': ' + l.descripcion"
+              (mouseenter)="activar(l)" (mouseleave)="limpiar()"
+              (focus)="activar(l)" (blur)="limpiar()" (click)="activar(l)">
+        <img class="bolsa" [src]="l.imagen" alt="" width="400" height="480" />
+      </button>
+    }
+  </div>
+</section>
+
+<section class="beneficios" aria-label="Por qué elegir MUYU">
+  <article>
+    <span class="icono" aria-hidden="true">☕</span>
+    <h2>Café de origen</h2>
+    <p>Granos de zonas cafetaleras del Ecuador, en molido o en grano.</p>
+  </article>
+  <article>
+    <span class="icono" aria-hidden="true">📦</span>
+    <h2>Seguimiento real</h2>
+    <p>Tu pedido pasa por 4 etapas y ves cada cambio con su fecha.</p>
+  </article>
+  <article>
+    <span class="icono" aria-hidden="true">🧾</span>
+    <h2>Precios claros</h2>
+    <p>Todos los precios incluyen IVA y recibes tu comprobante al pagar.</p>
+  </article>
 </section>
