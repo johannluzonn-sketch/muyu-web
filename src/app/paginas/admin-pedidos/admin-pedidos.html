@@ -1,6 +1,6 @@
 <h1>Administrar pedidos</h1>
 <p>Total vendido: {{ vendido() | currency:'USD' }}</p>
-<a routerLink="/entregar">Entregar</a>
+<!--<a routerLink="/entregar">Entregar</a>-->
 
 <nav class="filtros" aria-label="Filtrar por estado">
   <button type="button" [class.activo]="filtro() === 'todos'" (click)="filtro.set('todos')">Todos {{ pedidos().length }}</button>

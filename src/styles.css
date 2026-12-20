@@ -97,3 +97,10 @@ td :where(button, select) { min-height: 2.35rem; padding: .38rem .65rem; }
   background: #fef2f2;
   color: var(--danger);
 }
+
+
+@media print {
+  header, footer, nav { display: none !important; }
+  body { background: #fff; }
+}
+

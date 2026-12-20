@@ -32,3 +32,12 @@ table { min-width: 26rem; }
 .linea-tiempo li { display: flex; flex-direction: column; padding: .4rem 0 .4rem 1rem; }
 .linea-tiempo span, .nota { color: var(--muted); font-size: .9rem; }
 
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+.totales .total { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--line); font-size: 1.1rem; }
+
+@media print {
+  :host { border: 0; padding: 0; }
+  .acciones { display: none; }
+    .linea-tiempo li { break-inside: avoid; }
+}

@@ -1,13 +1,13 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+//import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Admin } from '../../servicios/admin';
 import { Pedidos } from '../../servicios/pedidos';
 import { PedidoAdmin } from '../../modelos/pedido';
 
 @Component({
-  imports: [CurrencyPipe, DatePipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe],
   selector: 'app-admin-pedidos',
   styleUrl: './admin-pedidos.css',
   templateUrl: './admin-pedidos.html',

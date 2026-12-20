@@ -6,6 +6,9 @@
   border-radius: var(--radius); padding: 1.25rem;
 }
 .pago-form label { display: block; margin: .9rem 0 .3rem; }
+.pago-form h2 { margin-top: 2rem; }
+.pago-form h2:first-child { margin-top: 0; }
+.pago-form .nota { margin-bottom: 0; }
 .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .pago-form button[type='submit'] { margin-top: 1.25rem; width: 100%; }
 .error { margin: .4rem 0 0; }

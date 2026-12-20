@@ -52,9 +52,10 @@
         <li><strong>{{ s.estado }}</strong><span>{{ s.fecha | date:'dd/MM/yyyy HH:mm' }}</span></li>
       }
     </ol>
-
+     <div class="acciones">
     <button type="button" (click)="imprimir()">Imprimir comprobante</button>
     <a class="action-link" routerLink="/catalogo">Volver al catálogo</a>
+  </div>
   </section>
 }
 

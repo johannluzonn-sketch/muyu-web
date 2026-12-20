@@ -3,7 +3,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #1e293b;
+    background-color: #3b2314;
     padding: 20px 40px;
     gap: 16px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
@@ -53,8 +53,8 @@ nav a.activo {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    background-color: #2dd4bf;
-    color: #1e293b;
+    background-color: #e8c38a;
+    color: #3b2314;
     min-width: 22px;
     height: 22px;
     padding: 0 4px;
@@ -90,5 +90,6 @@ nav button {
     color: #fff;
 }
 
-nav button:hover:not(:disabled) { background: #0f766e; }
-:where(a, button):focus-visible { outline-color: #2dd4bf; }
+nav button:hover:not(:disabled) { background: #2f6b4f; }
+:where(a, button):focus-visible { outline-color: #e8c38a; }
+
