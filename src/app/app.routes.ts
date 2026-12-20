@@ -15,6 +15,7 @@ import { authGuard } from './guards/auth-guard';
 import { AdminProductos } from './paginas/adminproductos/adminproductos';
 import { AdminCategorias } from './paginas/admincategorias/admincategorias';
 import { Registro } from './paginas/registro/registro';
+import { AdminReportes } from './paginas/adminreportes/adminreportes';
 
 
 export const routes: Routes = [
@@ -31,7 +32,9 @@ export const routes: Routes = [
   { path: 'adminpedidos', component: AdminPedidos, canActivate: [authGuard] },
   { path: 'entregar', component: Entregar, canActivate: [authGuard] },
   { path: 'registro', component: Registro, title: 'Crear cuenta · MUYU', data: { encabezado: false, piePagina: false } },
+  { path: 'adminreportes', component: AdminReportes, title: 'Reportes · MUYU', canActivate: [authGuard] },
   { path: '**', component: NoEncontrado, title: 'No encontrado' },
 
 ];
+
 

@@ -1,0 +1,78 @@
+<div class="admin-page">
+  <header class="admin-heading">
+    <div>
+      <span class="eyebrow">PANEL DE CONTROL</span>
+      <h1>Reportes</h1>
+      <p>Consulta las ventas y descárgalas en Excel o PDF.</p>
+    </div>
+  </header>
+
+  @if (error()) { <p class="notice failure" role="alert">{{ error() }}</p> }
+
+  <section class="editor-card" aria-label="Filtros del reporte">
+    <form class="form-admin" [formGroup]="form" (ngSubmit)="ver()" novalidate>
+      <label for="reporte">Reporte
+        <select id="reporte" formControlName="reporte">
+          @for (r of reportes; track r.clave) {
+            <option [value]="r.clave">{{ r.titulo }}</option>
+          }
+        </select>
+      </label>
+
+      @if (actual.rango) {
+        <label for="desde">Desde
+          <input id="desde" type="date" formControlName="desde" />
+        </label>
+        <label for="hasta">Hasta
+          <input id="hasta" type="date" formControlName="hasta" />
+        </label>
+        @if (form.hasError('rango')) {
+          <p class="notice failure" role="alert">La fecha "desde" no puede ser posterior a "hasta".</p>
+        }
+      }
+
+      @if (actual.minimo) {
+        <label for="minimo">Mostrar productos con stock de hasta
+          <input id="minimo" type="number" min="0" step="1" formControlName="minimo" />
+        </label>
+        @if (form.controls.minimo.touched && form.controls.minimo.invalid) {
+          <p class="notice failure" role="alert">Escribe un número igual o mayor que 0.</p>
+        }
+      }
+
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="cargando()">
+          {{ cargando() ? 'Consultando…' : 'Ver reporte' }}
+        </button>
+        <button class="secondary-button" type="button" (click)="descargar('xlsx')">Descargar Excel</button>
+        <button class="secondary-button" type="button" (click)="descargar('pdf')">Descargar PDF</button>
+      </div>
+    </form>
+  </section>
+
+  @if (consultado()) {
+    <section class="products-section" aria-label="Resultados">
+      @if (filas().length === 0) {
+        <div class="empty-state"><strong>Sin resultados</strong><span>No hay datos para esos filtros.</span></div>
+      } @else {
+        <div class="table-scroll">
+          <table class="tabla-admin">
+            <thead>
+              <tr>
+                @for (c of columnas(); track c) { <th>{{ etiqueta(c) }}</th> }
+              </tr>
+            </thead>
+            <tbody>
+              @for (f of filas(); track $index) {
+                <tr>
+                  @for (c of columnas(); track c) { <td>{{ f[c] }}</td> }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</div>
+

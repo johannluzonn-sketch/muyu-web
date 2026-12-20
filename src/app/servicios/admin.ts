@@ -35,6 +35,16 @@ export class Admin {
     return this.http.delete(`${APP_URL}/categorias/${id}`);
   }
 
+    reporte(clave: string, params: Record<string, string>) {
+    return this.http.get<Record<string, unknown>[]>(`${APP_URL}/reportes/${clave}`, { params });
+  }
+  descargarReporte(clave: string, formato: 'xlsx' | 'pdf', params: Record<string, string>) {
+    return this.http.get(`${APP_URL}/reportes/${clave}`, {
+      params: { ...params, formato },
+      responseType: 'blob',
+    });
+  }
+
   todosLosPedidos() { return this.http.get<PedidoAdmin[]>(`${APP_URL}/pedidos/admin/todos`); }
   cambiarEstado(id: number, estado: string) { return this.http.patch<PedidoAdmin>(`${APP_URL}/pedidos/${id}/estado`, { estado }); }
   verificar(codigo: string) { return this.http.get<PedidoVerificado>(`${APP_URL}/pedidos/verificar/${codigo}`); }
