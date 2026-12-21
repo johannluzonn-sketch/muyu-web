@@ -5,3 +5,36 @@ main {
   margin-inline: auto;
   padding: clamp(1.6rem, 4vw, 3rem) var(--space) 4rem;
 }
+
+/* El pie se queda abajo aunque la página sea corta */
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+/* Aviso flotante al agregar al carrito */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 50;
+  max-width: calc(100vw - 2rem);
+  padding: .75rem 1.25rem;
+  border-radius: 10px;
+  border-left: 4px solid #e8c38a;
+  background: #3b2314;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(59, 35, 20, .35);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+}
+.aviso.visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aviso { transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+}
+

@@ -11,9 +11,10 @@
   <p class="precio">{{ producto().precio | currency: 'USD' }}</p>
   @if (producto().stock === 0) {
     <p class="agotado">Agotado</p>
+  } @else if (producto().stock <= 20) {
+    <p class="pocas">Quedan {{ producto().stock }} unidades</p>
   }
   <button type="button" [disabled]="producto().stock === 0" (click)="agregar.emit(producto())">
     Agregar al carrito
   </button>
 </article>
-

@@ -40,3 +40,5 @@ h3 a:hover { color: var(--accent); text-decoration: underline; }
 .agotado { color: var(--danger); font-size: .9rem; font-weight: 600; }
 button { width: 100%; margin-top: auto; }
 
+.pocas { color: #9a5b13; font-size: .88rem; font-weight: 600; }
+

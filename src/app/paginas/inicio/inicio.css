@@ -25,7 +25,7 @@
   text-transform: uppercase;
 }
 .hero h1 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: clamp(3rem, 10vw, 5.5rem);
   line-height: 1;
   letter-spacing: .1em;
@@ -37,7 +37,7 @@
 .lema p { animation: aparecer .3s ease both; }
 .lema-titulo {
   margin: 0 0 .4rem;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: clamp(1.4rem, 4vw, 2rem);
   font-weight: 700;
   color: var(--accent);
@@ -108,6 +108,55 @@
 .hero-texto > :nth-child(2) { animation-delay: .08s; }
 .hero-texto > :nth-child(3) { animation-delay: .16s; }
 .hero-texto > :nth-child(4) { animation-delay: .24s; }
+
+/* ===== De dónde viene tu café ===== */
+.origen { margin-top: 2.5rem; }
+.origen > h2 { text-align: center; margin-bottom: 1.25rem; }
+.origen-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+}
+.origen-tarjeta {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--surface), var(--tint));
+  box-shadow: 0 2px 8px rgba(59, 35, 20, .08);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.origen-tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--turquoise);
+  box-shadow: 0 14px 28px rgba(59, 35, 20, .15);
+}
+.origen-tarjeta img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 12px rgba(59, 35, 20, .25));
+}
+.zona {
+  margin: 0 0 .3rem;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.origen-tarjeta h3 {
+  margin: 0 0 .35rem;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 1.4rem;
+}
+.origen-tarjeta p { margin-bottom: .5rem; }
+.origen-tarjeta a { font-weight: 650; }
+@media (max-width: 30rem) {
+  .origen-tarjeta { grid-template-columns: 5.5rem 1fr; }
+}
 
 /* ===== Beneficios ===== */
 .beneficios {

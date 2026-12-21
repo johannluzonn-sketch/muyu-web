@@ -1,18 +1,124 @@
-.carrito {
-  padding: var(--space);
+.disposicion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: clamp(1rem, 3vw, 1.75rem);
+  align-items: start;
+  margin-top: 1rem;
+}
+
+/* Lista de productos */
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 1rem;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(59, 35, 20, .06);
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
-table { min-width: 32rem; }
-td:first-child { font-weight: 650; }
-.cantidad { white-space: nowrap; }
-.cantidad button { min-width: 2.35rem; margin-inline: .16rem; }
+.item:hover { border-color: var(--turquoise); box-shadow: 0 8px 20px rgba(59, 35, 20, .12); }
+
+.miniatura {
+  width: 5.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tint);
+}
+.miniatura img { width: 100%; height: 100%; object-fit: contain; padding: .25rem; }
+
+.datos h3 { margin: 0 0 .15rem; font-size: 1.05rem; }
+.unitario { margin: 0 0 .45rem; color: var(--muted); font-size: .9rem; }
+.quitar { min-height: auto; padding: .2rem .65rem; font-size: .85rem; }
 .quitar:not(:disabled) { background: var(--background); color: var(--danger); border-color: var(--line); }
-.quitar:hover:not(:disabled) { background: #fef2f2; }
-.total {
-  margin: 1rem 0;
-  color: var(--navy);
-  font-size: 1.15rem;
+.quitar:hover:not(:disabled) { background: #fef2f2; color: var(--danger); box-shadow: none; transform: none; }
+
+/* Selector de cantidad */
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--background);
+  white-space: nowrap;
+}
+.cantidad button { min-width: 2.2rem; min-height: 2.2rem; padding: 0; border-radius: 50%; }
+.cantidad span { min-width: 1.5rem; text-align: center; font-weight: 700; }
+
+.subtotal {
+  margin: 0;
+  min-width: 5rem;
+  text-align: right;
+  color: var(--accent);
+  font-size: 1.1rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Resumen fijo a la derecha */
+.resumen {
+  position: sticky;
+  top: 7rem;
+  display: grid;
+  gap: .75rem;
+  padding: 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--turquoise);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(59, 35, 20, .1);
+}
+.resumen h2 { margin: 0; }
+dl { margin: 0; }
+dl div { display: flex; justify-content: space-between; align-items: baseline; padding: .4rem 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 650; }
+.total { margin-top: .3rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.total dt { color: var(--navy); font-weight: 700; }
+.total dd { color: var(--navy); font-size: 1.45rem; font-weight: 700; }
+.nota { margin: 0; color: var(--muted); font-size: .9rem; }
+.seguir { text-align: center; }
+
+/* Carrito vacío */
+.vacio {
+  max-width: 30rem;
+  margin: 1.5rem auto;
+  padding: 2rem 1.5rem;
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(59, 35, 20, .08);
+}
+.vacio img { width: 7.5rem; height: auto; }
+.vacio h2 { margin: .25rem 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .vacio img { animation: flotar 4.5s ease-in-out infinite; }
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-8px) rotate(2deg); }
+  }
+}
+
+/* Pantallas medianas y pequeñas */
+@media (max-width: 56rem) {
+  .disposicion { grid-template-columns: 1fr; }
+  .resumen { position: static; }
+}
+@media (max-width: 36rem) {
+  .item { grid-template-columns: 4.5rem minmax(0, 1fr); }
+  .miniatura { width: 4.5rem; }
+  .cantidad, .subtotal { grid-column: 2; }
+  .subtotal { text-align: left; }
 }

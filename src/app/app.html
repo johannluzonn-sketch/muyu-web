@@ -2,3 +2,8 @@
 <main>
   <router-outlet />
 </main>
+<app-pie-pagina />
+
+<div class="aviso" role="status" aria-live="polite" [class.visible]="tienda.aviso()">
+  {{ tienda.aviso() }}
+</div>

@@ -1,8 +1,62 @@
-<section class="carrito"><h1>Tu carrito</h1>
-@if (tienda.items().length === 0) { <p>Tu carrito está vacío.</p><a class="action-link" routerLink="/catalogo">Ir al catálogo</a> } @else {
-<div class="table-scroll"><table class="tabla"><thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead><tbody>
-@for (i of tienda.items(); track i.producto.id) { <tr><td>{{ i.producto.nombre }}</td><td>{{ i.producto.precio | currency:'USD' }}</td><td class="cantidad"><button (click)="tienda.cambiar(i.producto.id,-1)">−</button> {{ i.cantidad }} <button (click)="tienda.cambiar(i.producto.id,1)" [disabled]="i.cantidad >= i.producto.stock">+</button></td><td>{{ i.cantidad * i.producto.precio | currency:'USD' }}</td><td><button class="quitar" (click)="tienda.quitar(i.producto.id)">Quitar</button></td></tr> }
-</tbody></table></div><p class="total">Total: {{ tienda.total() | currency:'USD' }}</p>
-@if (error()) { <p role="alert">{{ error() }}</p> }
-@if (auth.token()) { <a class="action-link" routerLink="/pagos">Continuar al pago</a> } @else { <a class="action-link" routerLink="/login">Ingresa para confirmar tu pedido</a> }
-}</section>
+<section class="carrito">
+  <h1>Tu carrito</h1>
+
+  @if (tienda.items().length === 0) {
+    <div class="vacio">
+      <img src="/img/logo-gata.svg" alt="" width="120" height="120" />
+      <h2>Tu carrito está vacío</h2>
+      <p>Todavía no has agregado café. El de Loja y el de Intag te esperan en el catálogo.</p>
+      <a class="action-link" routerLink="/catalogo">Ir al catálogo</a>
+    </div>
+  } @else {
+    <div class="disposicion">
+
+      <ul class="lista" aria-label="Productos en tu carrito">
+        @for (i of tienda.items(); track i.producto.id) {
+          <li class="item">
+            <div class="miniatura">
+              @if (i.producto.imagen) {
+                <img [src]="i.producto.imagen" alt="" width="88" height="88" />
+              }
+            </div>
+
+            <div class="datos">
+              <h3>{{ i.producto.nombre }}</h3>
+              <p class="unitario">{{ i.producto.precio | currency:'USD' }} c/u</p>
+              <button type="button" class="quitar" (click)="tienda.quitar(i.producto.id)">Quitar</button>
+            </div>
+
+            <div class="cantidad" role="group" [attr.aria-label]="'Cantidad de ' + i.producto.nombre">
+              <button type="button" (click)="tienda.cambiar(i.producto.id, -1)" aria-label="Quitar una unidad">−</button>
+              <span>{{ i.cantidad }}</span>
+              <button type="button" (click)="tienda.cambiar(i.producto.id, 1)"
+                      [disabled]="i.cantidad >= i.producto.stock" aria-label="Agregar una unidad">+</button>
+            </div>
+
+            <p class="subtotal">{{ i.cantidad * i.producto.precio | currency:'USD' }}</p>
+          </li>
+        }
+      </ul>
+
+      <aside class="resumen" aria-label="Resumen del pedido">
+        <h2>Resumen</h2>
+        <dl>
+          <div><dt>Productos</dt><dd>{{ tienda.cantidad() }}</dd></div>
+          <div class="total"><dt>Total</dt><dd>{{ tienda.total() | currency:'USD' }}</dd></div>
+        </dl>
+        <p class="nota">Los precios incluyen IVA.</p>
+
+        @if (error()) { <p role="alert">{{ error() }}</p> }
+
+        @if (auth.token()) {
+          <a class="action-link" routerLink="/pagos">Continuar al pago</a>
+        } @else {
+          <a class="action-link" routerLink="/login">Ingresa para confirmar tu pedido</a>
+        }
+        <a class="seguir" routerLink="/catalogo">← Seguir comprando</a>
+      </aside>
+
+    </div>
+  }
+</section>
+

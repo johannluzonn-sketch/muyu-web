@@ -36,12 +36,15 @@ function leerCarrito(): ItemCarrito[] {
 export class Tienda {
   private http = inject(HttpClient);
 
-  // readonly productos = signal<Producto[]>(PRODUCTOS);   // ANTES
-  readonly productos = signal<Producto[]>([]);              // AHORA: empieza vacía
+  readonly productos = signal<Producto[]>([]);
   readonly cargando = signal(false);
   readonly error = signal('');
 
   readonly items = signal<ItemCarrito[]>(leerCarrito());
+
+  // Mensaje breve que se muestra al agregar al carrito
+  readonly aviso = signal('');
+  private temporizador?: ReturnType<typeof setTimeout>;
 
   readonly cantidad = computed(() => this.items().reduce((suma, i) => suma + i.cantidad, 0));
   readonly total = computed(() =>
@@ -56,11 +59,11 @@ export class Tienda {
     this.cargando.set(true);
     this.error.set('');
     this.http.get<ProductoApi[]>(`${APP_URL}/productos`).subscribe({
-      next: lista => {                          // 200: llegó el JSON
+      next: lista => {
         this.productos.set(lista.map(aProducto));
         this.cargando.set(false);
       },
-      error: (e: HttpErrorResponse) => {        // API apagada, CORS, 404, 500...
+      error: (e: HttpErrorResponse) => {
         this.error.set(mensajeError(e));
         this.cargando.set(false);
       },
@@ -71,13 +74,27 @@ export class Tienda {
     return this.productos().find(p => p.id === id);
   }
 
+  // Muestra el aviso un par de segundos y lo oculta solo
+  private avisar(mensaje: string) {
+    clearTimeout(this.temporizador);
+    this.aviso.set('');
+    setTimeout(() => {
+      this.aviso.set(mensaje);
+      this.temporizador = setTimeout(() => this.aviso.set(''), 2200);
+    }, 30);
+  }
+
   agregar(p: Producto) {
+    const item = this.items().find(i => i.producto.id === p.id);
+    if (item && item.cantidad >= p.stock) {          // no más que el stock
+      this.avisar(`No hay más unidades de ${p.nombre}`);
+      return;
+    }
     this.items.update(lista => {
-      const item = lista.find(i => i.producto.id === p.id);
       if (!item) return [...lista, { producto: p, cantidad: 1 }];
-      if (item.cantidad >= p.stock) return lista;          // no más que el stock
       return lista.map(i => (i === item ? { ...i, cantidad: i.cantidad + 1 } : i));
     });
+    this.avisar(`${p.nombre} agregado al carrito`);
   }
 
   cambiar(id: number, delta: number) {
@@ -88,3 +105,4 @@ export class Tienda {
     this.items.update(lista => lista.filter(i => i.producto.id !== id));
   }
 }
+

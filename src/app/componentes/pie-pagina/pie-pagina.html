@@ -1,0 +1,22 @@
+@if (visible()) {
+  <footer class="pie">
+    <div class="pie-contenido">
+      <div class="pie-marca">
+        <img src="/img/logo-gata.svg" alt="" width="52" height="52" />
+        <div>
+          <p class="pie-nombre">MUYU</p>
+          <p class="pie-frase">Café ecuatoriano de Loja e Intag, en molido y en grano.</p>
+        </div>
+      </div>
+      <nav class="pie-enlaces" aria-label="Pie de página">
+        <a routerLink="/catalogo">Catálogo</a>
+        <a routerLink="/carrito">Carrito</a>
+        <a routerLink="/micuenta">Mi cuenta</a>
+      </nav>
+    </div>
+    <p class="pie-legal">
+      © {{ anio }} MUYU · Proyecto final de Desarrollo Web 2 · Instituto Superior Tecnológico Quito · Hecho en Ecuador
+    </p>
+  </footer>
+}
+

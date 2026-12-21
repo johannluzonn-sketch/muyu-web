@@ -3,18 +3,30 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #3b2314;
-    padding: 20px 40px;
+    background: linear-gradient(180deg, #3b2314 0%, #2f1b0f 100%);
+    border-bottom: 3px solid #e8c38a;
+    padding: 14px 40px;
     gap: 16px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Nombre de la tienda */
+/* Nombre de la tienda con su logo */
 .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     color: #ffffff;
-    font-size: 26px;
-    font-weight: bold;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: .14em;
     text-decoration: none;
+}
+.marca:hover { color: #e8c38a; background: none; }
+.marca-logo { width: 40px; height: 40px; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+    .marca-logo { transition: transform .35s ease; }
+    .marca:hover .marca-logo { transform: rotate(-10deg) scale(1.1); }
 }
 
 /* Menú de navegación */
@@ -48,7 +60,6 @@ nav a.activo {
     font-weight: bold;
 }
 
-
 /* Contador de productos del carrito */
 .globo {
     display: inline-flex;
@@ -63,6 +74,11 @@ nav a.activo {
     font-size: 12px;
     font-weight: bold;
     margin-left: 5px;
+}
+
+/* Barra fija arriba en pantallas grandes */
+@media (min-width: 761px) {
+    .encabezado { position: sticky; top: 0; z-index: 20; }
 }
 
 /* Adaptación para dispositivos móviles */
@@ -93,4 +109,14 @@ nav button {
 
 nav button:hover:not(:disabled) { background: #2f6b4f; }
 :where(a, button):focus-visible { outline-color: #e8c38a; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .globo.salta { animation: salto .5s ease; }
+    @keyframes salto {
+        0%   { transform: scale(1); }
+        40%  { transform: scale(1.55) rotate(-8deg); }
+        100% { transform: scale(1); }
+    }
+}
+
 
