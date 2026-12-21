@@ -1,59 +1,72 @@
-# TiendaWeb
+# MUYU · Tienda web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Frontend de **MUYU**, una tienda en línea de café ecuatoriano (Loja e Intag) hecha con **Angular**. Proyecto final de *Desarrollo Web 2* · Tecnología en Desarrollo de Software, jornada nocturna.
 
-## Development server
+Autor: **[TU NOMBRE]** · Docente: Tnlgo. Joel Caza Orrala
 
-To start a local development server, run:
+Este repositorio contiene solo la interfaz. La API (Express + PostgreSQL) está en el repositorio **muyu-api**:
+https://github.com/johannluzonn-sketch/muyu-api
 
-```bash
-ng serve
-```
+## Qué permite hacer
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Cliente**
+- Ver el catálogo, **buscar por texto** y **filtrar por categoría** (formulario reactivo).
+- Ver el detalle de un producto y agregarlo al carrito.
+- Registrarse e iniciar sesión (JWT).
+- Pagar con tarjeta (pago **simulado**: los datos de la tarjeta no se envían ni se guardan) eligiendo el banco emisor.
+- Recibir un **comprobante** imprimible con base imponible, IVA y total.
+- Seguir su pedido en 4 etapas: *Pedido recibido, Entregado al transportista, En reparto, Entregado*, con fecha de cada cambio y fecha estimada de entrega.
 
-## Code scaffolding
+**Administrador**
+- CRUD de **productos** y de **categorías** (borrado lógico).
+- Panel de **pedidos**: avanza el estado de cada pedido y define la entrega estimada.
+- **Reportes** descargables en Excel y PDF: ventas por fecha, ventas por producto, pedidos por estado, tributario y stock bajo.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Tecnologías
 
-```bash
-ng generate component component-name
-```
+- Angular (componentes standalone, signals, nuevo control de flujo `@if` / `@for`)
+- Formularios reactivos con validaciones propias (cédula/RUC, tarjeta con algoritmo de Luhn, vencimiento)
+- HttpClient con interceptor que agrega el token JWT, y guards de ruta (sesión y rol administrador)
+- Diseño responsive y accesible (etiquetas, `aria-*`, foco visible, `prefers-reduced-motion`). Lighthouse de accesibilidad: 100 en Catálogo, Pago y Login.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Requisitos
 
-```bash
-ng generate --help
-```
+- Node.js (versión LTS reciente) y npm
+- La API de MUYU corriendo en `http://localhost:3000`
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Instalación y ejecución
 
 ```bash
-ng test
+git clone https://github.com/johannluzonn-sketch/muyu-web.git
+cd muyu-web
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+La aplicación queda en **http://localhost:4200**.
 
-For end-to-end (e2e) testing, run:
+La URL de la API se define en `src/app/config.ts` (`APP_URL`). Si la API corre en otro puerto o servidor, se cambia ahí.
 
-```bash
-ng e2e
+## Estructura
+
+```
+src/app/
+├── paginas/        # Pantallas: inicio, catalogo, carrito, pagos, pedido-listo,
+│                   #   mi-cuenta, login, registro y las de administración
+├── servicios/      # Acceso a la API (auth, tienda, pedidos, admin)
+├── guards/         # Protección de rutas por sesión y por rol
+├── interceptores/  # Agrega el token JWT a cada petición
+└── modelos/        # Interfaces TypeScript
+public/img/         # Imágenes de marca
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Probar el flujo completo
 
-## Additional Resources
+1. Levantar la base de datos y la API (ver el README de muyu-api).
+2. Registrar un cliente en `/registro` o ingresar con el administrador de prueba.
+3. Agregar productos al carrito → **Continuar al pago** → completar cédula/RUC, banco y datos de tarjeta (ej. `4111 1111 1111 1111`, vence `12/30`, CVV `123`).
+4. Ver el **comprobante** y el seguimiento.
+5. Con el administrador, ir a **Pedidos** y usar *Pasar a…*: el cliente verá el nuevo estado en su comprobante.
+6. En **Reportes**, descargar un reporte en Excel o PDF.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El usuario administrador de prueba (solo para el entorno local de evaluación) se describe en el README de la API.
